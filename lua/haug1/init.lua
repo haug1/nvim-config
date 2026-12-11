@@ -7,6 +7,14 @@ require("lazy").setup({
     { import = "haug1.plugins" },
     { import = "haug1.plugins.lspconfig" },
   },
+  git = {
+    -- Bursts of GitHub SSH fetches time out on caldera.
+    throttle = {
+      enabled = vim.uv.os_gethostname() == "caldera",
+      rate = 1,
+      duration = 1000,
+    },
+  },
   change_detection = {
     enabled = true,
     notify = false,
